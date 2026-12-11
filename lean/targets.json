@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041754-4DD1-SharpRenyiLowerBoundsForQuantumCombiningOutsideTwoToThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real order $\\alpha\\in(0,2)\\cup(3,\\infty)$, take any two independent equiprobable binary classical–quantum inputs as defined below. Write $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho^{(i)}}$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$, and let $L=\\log 2$. The conjecture asserts that both implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge h_\\alpha\\bigl(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge H_1+H_2-L+\nh_\\alpha\\bigl(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\bigr).\n\\end{aligned}\n$$\n\nFor each order in this range and each pair of input entropy values in $[0,L]^2$ satisfying the first guard, two binary symmetric channels attain equality at those values. For every pair satisfying the second guard, two pure-state channels attain equality at those values. Both guards include $H_1+H_2=L$.",
+          "title": "Sharp Rényi lower bounds for quantum information combining outside orders two to three",
+          "value": "The conjecture specifies the sharp lower bound on the entropy of a binary XOR with finite-dimensional quantum side information at all positive orders below two and above three. It identifies the extremizing channel families on the two entropy ranges."
+        },
+        "zh": {
+          "statement": "对任意实数阶数 $\\alpha\\in(0,2)\\cup(3,\\infty)$，取下述任意两个独立、等概率的二元经典—量子输入。记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho^{(i)}}$、$H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$ 和 $L=\\log 2$。猜想断言下列两个蕴含式均成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge h_\\alpha\\bigl(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge H_1+H_2-L+\nh_\\alpha\\bigl(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\bigr).\n\\end{aligned}\n$$\n\n对该范围内的每个阶数和 $[0,L]^2$ 中满足第一分支条件的每对输入熵值，存在两个二元对称信道，在给定的熵值处达到等号。对满足第二分支条件的每对输入熵值，存在两个纯态信道，在给定的熵值处达到等号。两个分支均包含共同边界 $H_1+H_2=L$。",
+          "title": "量子信息合并在二阶以下和三阶以上的最优 Rényi 熵下界",
+          "value": "该猜想给出在任意有限维量子边信息下，所有小于二或大于三的正阶数对应的二元异或条件熵最优下界，并确定两个熵值区域上达到下界的信道族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Xinyue Guan",
+          "Marco Tomamichel"
+        ],
+        "locator": "Page 7, Section Five, subsection B, Conjecture Five dot 5, the lower bounds in Equation Five dot 15 and the tightness sentence.",
+        "path": "README.md",
+        "prior_credit": "Hirche and Reeb's 2018 Conjecture Seven dot 1 is cited by the authors as the von Neumann entropy predecessor. Hirche, Guan, and Tomamichel posed the Rényi extension in 2023.",
+        "revision": "ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
+        "sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6"
+      },
+      "state": "preparing",
+      "target_digest": "aee782d3f09c362b1d7804bcb4a5bfe0a1972bf7572a1181ded4504a837effdc"
+    }
+  }
 }
