@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real order $\\alpha\\in(0,2)\\cup(3,\\infty)$, take any two independent equiprobable binary classical–quantum inputs as defined below. Write $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho^{(i)}}$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$, and let $L=\\log 2$. The conjecture asserts that both implications hold.",
+      "id": "outer-orders",
+      "lean_fragment": "  ∀ alpha : ℝ, 0 < alpha → (alpha < 2 ∨ 3 < alpha) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\in\\{1,2\\}$, the quantum register $B_i$ has arbitrary finite dimension, and $\\sigma_0^{(i)},\\sigma_1^{(i)}$ are any positive semidefinite complex matrices of trace one on $B_i$. The two inputs are in the product of the states\n\n$$\n\\rho^{(i)}_{X_i B_i}=\\tfrac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes\\sigma_x^{(i)}.\n$$",
+      "id": "weighted-density-inputs",
+      "lean_fragment": "  ∀ alpha : ℝ, 0 < alpha → (alpha < 2 ∨ 3 < alpha) →\n    (∀ (n m : ℕ) (s0 s1 : Matrix (Fin n) (Fin n) ℂ)\n        (t0 t1 : Matrix (Fin m) (Fin m) ℂ),\n      isDensity s0 → isDensity s1 → isDensity t0 → isDensity t1 →\n      let h1 := inputEntropy alpha s0 s1\n      let h2 := inputEntropy alpha t0 t1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Z=X_1\\oplus X_2$ be addition modulo two. The CNOT followed by tracing out $X_2$ gives the output blocks and the output state\n\n$$\nC_z=\\tfrac14\\sum_{x=0}^1\\sigma_x^{(1)}\\otimes\\sigma_{x\\oplus z}^{(2)}\n\\qquad(z\\in\\{0,1\\}),\\qquad\n\\tau_{ZB_1B_2}=\\sum_{z=0}^1 |z\\rangle\\langle z|\\otimes C_z .\n$$",
+      "id": "xor-marginal",
+      "lean_fragment": "  let xorEntropy {n m : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]\n      (alpha : ℝ) (s0 s1 : Matrix n n ℂ) (t0 t1 : Matrix m m ℂ) : ℝ :=\n    cqEntropy alpha\n      ((1 / 4 : ℂ) • ((s0 ⊗ₖ t0) + (s1 ⊗ₖ t1)))\n      ((1 / 4 : ℂ) • ((s0 ⊗ₖ t1) + (s1 ⊗ₖ t0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a classical–quantum state $\\eta_{XB}$ with marginal $\\eta_B$ and $\\alpha\\ne 1$, the down-arrow sandwiched conditional Rényi entropy is\n\n$$\n\\widetilde H_\\alpha^\\downarrow(X\\mid B)_\\eta=\n\\frac{1}{1-\\alpha}\\log\\operatorname{Tr}\n\\left[\\bigl((I_X\\otimes\\eta_B^{(1-\\alpha)/(2\\alpha)})\\eta_{XB}\n(I_X\\otimes\\eta_B^{(1-\\alpha)/(2\\alpha)})\\bigr)^\\alpha\\right].\n$$",
+      "id": "sandwiched-entropy",
+      "lean_fragment": "  let cqEntropy {n : Type} [Fintype n] [DecidableEq n] (alpha : ℝ)\n      (blockZero blockOne : Matrix n n ℂ) : ℝ :=\n    let marginal := blockZero + blockOne\n    if alpha = 1 then\n      let spectralEntropy (m : Matrix n n ℂ) : ℝ :=\n        (Matrix.trace (cfc shannonTerm m)).re\n      spectralEntropy blockZero + spectralEntropy blockOne - spectralEntropy marginal\n    else\n      let sandwich := marginal ^ ((1 - alpha) / (2 * alpha))\n      let moment (m : Matrix n n ℂ) : ℝ :=\n        (Matrix.trace ((sandwich * m * sandwich) ^ alpha)).re\n      (1 / (1 - alpha)) * Real.log (moment blockZero + moment blockOne)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use spectral matrix powers with negative powers taken on the support and set to zero on the kernel. Use natural logarithms. At $\\alpha=1$ use the continuous limit $S(\\eta_{XB})-S(\\eta_B)$, where $S(\\omega)=-\\operatorname{Tr}(\\omega\\log\\omega)$ with $0\\log 0=0$. For $p\\in[0,1]$, $h_\\alpha(p)=(1-\\alpha)^{-1}\\log(p^\\alpha+(1-p)^\\alpha)$ at $\\alpha\\ne 1$, with Shannon binary entropy at order one. Its inverse $h_\\alpha^{-1}$ takes values in $[0,1/2]$, and $p\\ast q=p(1-q)+(1-p)q$.",
+      "id": "order-one-limit",
+      "lean_fragment": "  let cqEntropy {n : Type} [Fintype n] [DecidableEq n] (alpha : ℝ)\n      (blockZero blockOne : Matrix n n ℂ) : ℝ :=\n    let marginal := blockZero + blockOne\n    if alpha = 1 then\n      let spectralEntropy (m : Matrix n n ℂ) : ℝ :=\n        (Matrix.trace (cfc shannonTerm m)).re\n      spectralEntropy blockZero + spectralEntropy blockOne - spectralEntropy marginal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use spectral matrix powers with negative powers taken on the support and set to zero on the kernel. Use natural logarithms. At $\\alpha=1$ use the continuous limit $S(\\eta_{XB})-S(\\eta_B)$, where $S(\\omega)=-\\operatorname{Tr}(\\omega\\log\\omega)$ with $0\\log 0=0$. For $p\\in[0,1]$, $h_\\alpha(p)=(1-\\alpha)^{-1}\\log(p^\\alpha+(1-p)^\\alpha)$ at $\\alpha\\ne 1$, with Shannon binary entropy at order one. Its inverse $h_\\alpha^{-1}$ takes values in $[0,1/2]$, and $p\\ast q=p(1-q)+(1-p)q$.",
+      "id": "binary-entropy-and-convolution",
+      "lean_fragment": "  let logTwo : ℝ := Real.log 2\n  let entropyRange : Set ℝ := Set.Icc 0 logTwo\n  let probabilityRange : Set ℝ := Set.Icc 0 (1 / 2)\n  let shannonTerm (p : ℝ) : ℝ := -(p * Real.log p)\n  let binaryEntropy (alpha p : ℝ) : ℝ :=\n    if alpha = 1 then shannonTerm p + shannonTerm (1 - p)\n    else (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n  let binaryInverse (alpha : ℝ) : ℝ → ℝ :=\n    Function.invFunOn (binaryEntropy alpha) probabilityRange\n  let convolution (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2\\le L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge h_\\alpha\\bigl(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\bigr),\\\\",
+      "id": "low-entropy-sum-bound",
+      "lean_fragment": "      (h1 + h2 ≤ logTwo → lowerBranch alpha h1 h2 ≤ hOut) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2\\ge L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge H_1+H_2-L+\nh_\\alpha\\bigl(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\bigr).",
+      "id": "high-entropy-sum-bound",
+      "lean_fragment": "      (logTwo ≤ h1 + h2 → upperBranch alpha h1 h2 ≤ hOut)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each order in this range and each pair of input entropy values in $[0,L]^2$ satisfying the first guard, two binary symmetric channels attain equality at those values. For every pair satisfying the second guard, two pure-state channels attain equality at those values. Both guards include $H_1+H_2=L$.",
+      "id": "binary-symmetric-attainment",
+      "lean_fragment": "    (∀ h1 h2 : ℝ, h1 ∈ entropyRange → h2 ∈ entropyRange →\n      (h1 + h2 ≤ logTwo →\n        ∃ p q : ℝ, p ∈ probabilityRange ∧ q ∈ probabilityRange ∧\n          inputEntropy alpha (symmetricZero p) (symmetricOne p) = h1 ∧\n          inputEntropy alpha (symmetricZero q) (symmetricOne q) = h2 ∧\n          xorEntropy alpha (symmetricZero p) (symmetricOne p)\n            (symmetricZero q) (symmetricOne q) = lowerBranch alpha h1 h2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each order in this range and each pair of input entropy values in $[0,L]^2$ satisfying the first guard, two binary symmetric channels attain equality at those values. For every pair satisfying the second guard, two pure-state channels attain equality at those values. Both guards include $H_1+H_2=L$.",
+      "id": "pure-state-attainment",
+      "lean_fragment": "      (logTwo ≤ h1 + h2 →\n        ∃ c d : ℝ, c ∈ Set.Icc 0 1 ∧ d ∈ Set.Icc 0 1 ∧\n          inputEntropy alpha pureZero (pureOne c) = h1 ∧\n          inputEntropy alpha pureZero (pureOne d) = h2 ∧\n          xorEntropy alpha pureZero (pureOne c) pureZero (pureOne d) =\n            upperBranch alpha h1 h2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary symmetric channel can be represented by the output states $\\operatorname{diag}(1-p,p)$ and $\\operatorname{diag}(p,1-p)$ for $p\\in[0,1/2]$. For a pure-state channel, take the projectors onto $|0\\rangle$ and $c|0\\rangle+\\sqrt{1-c^2}|1\\rangle$ for $c\\in[0,1]$. Each input channel has its own parameter.",
+      "id": "attainment-channel-models",
+      "lean_fragment": "  let symmetricZero (p : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    Matrix.diagonal (fun i => if i = 0 then Complex.ofReal (1 - p) else Complex.ofReal p)\n  let symmetricOne (p : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    symmetricZero (1 - p)\n  let pureZero : Matrix (Fin 2) (Fin 2) ℂ :=\n    Matrix.diagonal (fun i => if i = 0 then 1 else 0)\n  let pureOne (c : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    let coordinate (i : Fin 2) : ℂ :=\n      if i = 0 then Complex.ofReal c else Complex.ofReal (Real.sqrt (1 - c ^ (2 : ℕ)))\n    fun i j => coordinate i * coordinate j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives sharp lower bounds below order two and above order three, with different equality channels on the two ranges of the input entropy sum.",
+      "credit": "Christoph Hirche, Xinyue Guan and Marco Tomamichel posed the Rényi conjecture in their 2023 paper. They cite Christoph Hirche and David Reeb for the earlier von Neumann entropy conjecture.",
+      "motivation": "Predicting the uncertainty of the parity of two independent bits from their separate uncertainties is a basic problem in information combining with quantum side information.",
+      "statement": "For every real order $\\alpha\\in(0,2)\\cup(3,\\infty)$, take any two independent equiprobable binary classical–quantum inputs as defined below. Write $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho^{(i)}}$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$, and let $L=\\log 2$. The conjecture asserts that both implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge h_\\alpha\\bigl(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge H_1+H_2-L+\nh_\\alpha\\bigl(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\bigr).\n\\end{aligned}\n$$\n\nFor each order in this range and each pair of input entropy values in $[0,L]^2$ satisfying the first guard, two binary symmetric channels attain equality at those values. For every pair satisfying the second guard, two pure-state channels attain equality at those values. Both guards include $H_1+H_2=L$.",
+      "title": "Sharp Rényi lower bounds for quantum information combining outside orders two to three"
+    },
+    "zh": {
+      "contribution": "该猜想给出二阶以下及三阶以上的最优下界，并指出二元对称信道和纯态信道分别在哪个输入熵区域达到下界。",
+      "credit": "Christoph Hirche、Xinyue Guan 和 Marco Tomamichel 于二〇二三年提出这一 Rényi 熵猜想，并引用 Christoph Hirche 与 David Reeb 更早提出的冯诺依曼熵猜想。",
+      "motivation": "已知两个独立比特各自在量子边信息下的不确定性时，估计它们的异或位仍有多少不确定性，是量子信息合并的基本问题。",
+      "statement": "对任意实数阶数 $\\alpha\\in(0,2)\\cup(3,\\infty)$，取下述任意两个独立、等概率的二元经典—量子输入。记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho^{(i)}}$、$H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$ 和 $L=\\log 2$。猜想断言下列两个蕴含式均成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge h_\\alpha\\bigl(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge L\\quad &\\Longrightarrow\\quad\nH_{\\mathrm{out}}\\ge H_1+H_2-L+\nh_\\alpha\\bigl(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\bigr).\n\\end{aligned}\n$$\n\n对该范围内的每个阶数和 $[0,L]^2$ 中满足第一分支条件的每对输入熵值，存在两个二元对称信道，在给定的熵值处达到等号。对满足第二分支条件的每对输入熵值，存在两个纯态信道，在给定的熵值处达到等号。两个分支均包含共同边界 $H_1+H_2=L$。",
+      "title": "量子信息合并在二阶以下和三阶以上的最优 Rényi 熵下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041754-4DD1-SharpRenyiLowerBoundsForQuantumCombiningOutsideTwoToThree",
+  "review_scope": {
+    "boundary_cases": "Order one uses the entropy limits. Singular density matrices follow the support convention. Both guards hold at their shared entropy sum and the two scalar expressions then agree by commutativity.",
+    "correspondence": {
+      "conclusion": "Each stated expression bounds the XOR conditional entropy from below under its guard. For each feasible entropy pair, the corresponding two-dimensional family attains equality.",
+      "correspondence": "The frozen statement and target give the same inclusive entropy guards, the same scalar expressions, and separate witness parameters for the two inputs. The CNOT marginal is represented by its two parity blocks.",
+      "definitions": "The manuscript and the target represent the two equiprobable binary states by classical blocks, the XOR by parity blocks and the conditional entropy by its sandwich trace with a separate order-one limit.",
+      "hypotheses": "Two independent equiprobable binary inputs have arbitrary finite-dimensional quantum registers and four trace-one positive semidefinite matrices. The same positive real order lies below two or above three.",
+      "reviewer": "site-review-n-qhwOmc6FhYNidwAoOCWqXUP888he-Ahj_83_hv0oY",
+      "scope": "The audited subquestion is the outer-order lower bound and tightness assertion. The source separately assigns the opposite direction to intermediate orders and equality to the two endpoint orders.",
+      "source_statement": "The fifth conjecture in Section Five, subsection B of the first arXiv version gives the piecewise lower bounds in its fifteenth equation and the two attainment families in the following tightness sentence."
+    },
+    "dependencies": "The paper supplies the sandwich definition, the equiprobable channel model, controlled-gate marginal and same-order reflection. The frozen target uses Mathlib matrix spectral operations, real logarithms and the restricted inverse.",
+    "domains": "Orders and entropy values are real. The quantum registers have independent finite complex dimensions. The inverse binary entropy uses the probability interval from zero to one half.",
+    "nonvacuity": "Identical and orthogonal output states give the upper and lower input entropy endpoints. The binary symmetric and pure-state families interpolate the input values for the respective attainment clauses.",
+    "preparer": "site-publication-ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
+    "reviewer": "site-review-n-qhwOmc6FhYNidwAoOCWqXUP888he-Ahj_83_hv0oY",
+    "source_sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6",
+    "target_digest": "aee782d3f09c362b1d7804bcb4a5bfe0a1972bf7572a1181ded4504a837effdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Xinyue Guan",
+      "Marco Tomamichel"
+    ],
+    "locator": "Page 7, Section Five, subsection B, Conjecture Five dot 5, the lower bounds in Equation Five dot 15 and the tightness sentence.",
+    "path": "README.md",
+    "prior_credit": "Hirche and Reeb's 2018 Conjecture Seven dot 1 is cited by the authors as the von Neumann entropy predecessor. Hirche, Guan, and Tomamichel posed the Rényi extension in 2023.",
+    "revision": "ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
+    "sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6"
+  },
+  "source_digest": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6",
+  "sources": {
+    "README.md": {
+      "sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker MatrixOrder Matrix.Norms.L2Operator ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let logTwo : ℝ := Real.log 2\n  let entropyRange : Set ℝ := Set.Icc 0 logTwo\n  let probabilityRange : Set ℝ := Set.Icc 0 (1 / 2)\n  let shannonTerm (p : ℝ) : ℝ := -(p * Real.log p)\n  let binaryEntropy (alpha p : ℝ) : ℝ :=\n    if alpha = 1 then shannonTerm p + shannonTerm (1 - p)\n    else (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n  let binaryInverse (alpha : ℝ) : ℝ → ℝ :=\n    Function.invFunOn (binaryEntropy alpha) probabilityRange\n  let convolution (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q\n  let lowerBranch (alpha h1 h2 : ℝ) : ℝ :=\n    binaryEntropy alpha (convolution (binaryInverse alpha h1) (binaryInverse alpha h2))\n  let upperBranch (alpha h1 h2 : ℝ) : ℝ :=\n    h1 + h2 - logTwo + lowerBranch alpha (logTwo - h1) (logTwo - h2)\n  let cqEntropy {n : Type} [Fintype n] [DecidableEq n] (alpha : ℝ)\n      (blockZero blockOne : Matrix n n ℂ) : ℝ :=\n    let marginal := blockZero + blockOne\n    if alpha = 1 then\n      let spectralEntropy (m : Matrix n n ℂ) : ℝ :=\n        (Matrix.trace (cfc shannonTerm m)).re\n      spectralEntropy blockZero + spectralEntropy blockOne - spectralEntropy marginal\n    else\n      let sandwich := marginal ^ ((1 - alpha) / (2 * alpha))\n      let moment (m : Matrix n n ℂ) : ℝ :=\n        (Matrix.trace ((sandwich * m * sandwich) ^ alpha)).re\n      (1 / (1 - alpha)) * Real.log (moment blockZero + moment blockOne)\n  let inputEntropy {n : Type} [Fintype n] [DecidableEq n] (alpha : ℝ)\n      (s0 s1 : Matrix n n ℂ) : ℝ :=\n    cqEntropy alpha ((1 / 2 : ℂ) • s0) ((1 / 2 : ℂ) • s1)\n  let xorEntropy {n m : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]\n      (alpha : ℝ) (s0 s1 : Matrix n n ℂ) (t0 t1 : Matrix m m ℂ) : ℝ :=\n    cqEntropy alpha\n      ((1 / 4 : ℂ) • ((s0 ⊗ₖ t0) + (s1 ⊗ₖ t1)))\n      ((1 / 4 : ℂ) • ((s0 ⊗ₖ t1) + (s1 ⊗ₖ t0)))\n  let isDensity {n : Type} [Fintype n] [DecidableEq n] (s : Matrix n n ℂ) : Prop :=\n    s.PosSemidef ∧ s.trace = 1\n  let symmetricZero (p : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    Matrix.diagonal (fun i => if i = 0 then Complex.ofReal (1 - p) else Complex.ofReal p)\n  let symmetricOne (p : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    symmetricZero (1 - p)\n  let pureZero : Matrix (Fin 2) (Fin 2) ℂ :=\n    Matrix.diagonal (fun i => if i = 0 then 1 else 0)\n  let pureOne (c : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    let coordinate (i : Fin 2) : ℂ :=\n      if i = 0 then Complex.ofReal c else Complex.ofReal (Real.sqrt (1 - c ^ (2 : ℕ)))\n    fun i j => coordinate i * coordinate j\n  ∀ alpha : ℝ, 0 < alpha → (alpha < 2 ∨ 3 < alpha) →\n    (∀ (n m : ℕ) (s0 s1 : Matrix (Fin n) (Fin n) ℂ)\n        (t0 t1 : Matrix (Fin m) (Fin m) ℂ),\n      isDensity s0 → isDensity s1 → isDensity t0 → isDensity t1 →\n      let h1 := inputEntropy alpha s0 s1\n      let h2 := inputEntropy alpha t0 t1\n      let hOut := xorEntropy alpha s0 s1 t0 t1\n      (h1 + h2 ≤ logTwo → lowerBranch alpha h1 h2 ≤ hOut) ∧\n      (logTwo ≤ h1 + h2 → upperBranch alpha h1 h2 ≤ hOut)) ∧\n    (∀ h1 h2 : ℝ, h1 ∈ entropyRange → h2 ∈ entropyRange →\n      (h1 + h2 ≤ logTwo →\n        ∃ p q : ℝ, p ∈ probabilityRange ∧ q ∈ probabilityRange ∧\n          inputEntropy alpha (symmetricZero p) (symmetricOne p) = h1 ∧\n          inputEntropy alpha (symmetricZero q) (symmetricOne q) = h2 ∧\n          xorEntropy alpha (symmetricZero p) (symmetricOne p)\n            (symmetricZero q) (symmetricOne q) = lowerBranch alpha h1 h2) ∧\n      (logTwo ≤ h1 + h2 →\n        ∃ c d : ℝ, c ∈ Set.Icc 0 1 ∧ d ∈ Set.Icc 0 1 ∧\n          inputEntropy alpha pureZero (pureOne c) = h1 ∧\n          inputEntropy alpha pureZero (pureOne d) = h2 ∧\n          xorEntropy alpha pureZero (pureOne c) pureZero (pureOne d) =\n            upperBranch alpha h1 h2))\n",
+    "state": "preparing",
+    "target_digest": "aee782d3f09c362b1d7804bcb4a5bfe0a1972bf7572a1181ded4504a837effdc"
+  },
+  "target_id": "proposition"
+}
