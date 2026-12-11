@@ -24,6 +24,30 @@
           "value": "该猜想给出在任意有限维量子边信息下，所有小于二或大于三的正阶数对应的二元异或条件熵最优下界，并确定两个熵值区域上达到下界的信道族。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one uses the entropy limits. Singular density matrices follow the support convention. Both guards hold at their shared entropy sum and the two scalar expressions then agree by commutativity.",
+        "correspondence": {
+          "conclusion": "Each stated expression bounds the XOR conditional entropy from below under its guard. For each feasible entropy pair, the corresponding two-dimensional family attains equality.",
+          "correspondence": "The frozen statement and target give the same inclusive entropy guards, the same scalar expressions, and separate witness parameters for the two inputs. The CNOT marginal is represented by its two parity blocks.",
+          "definitions": "The manuscript and the target represent the two equiprobable binary states by classical blocks, the XOR by parity blocks and the conditional entropy by its sandwich trace with a separate order-one limit.",
+          "hypotheses": "Two independent equiprobable binary inputs have arbitrary finite-dimensional quantum registers and four trace-one positive semidefinite matrices. The same positive real order lies below two or above three.",
+          "reviewer": "site-review-n-qhwOmc6FhYNidwAoOCWqXUP888he-Ahj_83_hv0oY",
+          "scope": "The audited subquestion is the outer-order lower bound and tightness assertion. The source separately assigns the opposite direction to intermediate orders and equality to the two endpoint orders.",
+          "source_statement": "The fifth conjecture in Section Five, subsection B of the first arXiv version gives the piecewise lower bounds in its fifteenth equation and the two attainment families in the following tightness sentence."
+        },
+        "dependencies": "The paper supplies the sandwich definition, the equiprobable channel model, controlled-gate marginal and same-order reflection. The frozen target uses Mathlib matrix spectral operations, real logarithms and the restricted inverse.",
+        "domains": "Orders and entropy values are real. The quantum registers have independent finite complex dimensions. The inverse binary entropy uses the probability interval from zero to one half.",
+        "evidence": {
+          "audit_sha256": "e40895a927ce7b89ce177bd58f4bfdae7109bc3a50efee0f7d85a36f70500ff7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c339c6ea9f9ffe8baf0bac24b8d921d478958910e2213bb2f9bb848ea1340f9a"
+        },
+        "nonvacuity": "Identical and orthogonal output states give the upper and lower input entropy endpoints. The binary symmetric and pure-state families interpolate the input values for the respective attainment clauses.",
+        "preparer": "site-publication-ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
+        "reviewer": "site-review-n-qhwOmc6FhYNidwAoOCWqXUP888he-Ahj_83_hv0oY",
+        "source_sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6",
+        "target_digest": "aee782d3f09c362b1d7804bcb4a5bfe0a1972bf7572a1181ded4504a837effdc"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -36,7 +60,7 @@
         "revision": "ed8e202088588d9dd4c7fffdfcefb51497d4cb40",
         "sha256": "2600ee3d83aa7798ee205c71de424100099c75f9bf882dbf84a6f0a43f7596e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aee782d3f09c362b1d7804bcb4a5bfe0a1972bf7572a1181ded4504a837effdc"
     }
   }
